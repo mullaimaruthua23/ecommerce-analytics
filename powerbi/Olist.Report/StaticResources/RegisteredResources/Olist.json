@@ -1,0 +1,14 @@
+{
+  "name": "Olist",
+  "dataColors": [
+    "#087C73",
+    "#285578",
+    "#D36836",
+    "#57B4AA",
+    "#987449",
+    "#647995"
+  ],
+  "foreground": "#132F42",
+  "background": "#FFFFFF",
+  "tableAccent": "#087C73"
+}

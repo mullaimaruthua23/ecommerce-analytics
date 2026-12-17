@@ -1,0 +1,32 @@
+name: Build Olist workbook
+on:
+  workflow_dispatch:
+  push:
+    branches: [portfolio-finalization]
+    paths: ['excel/**', '.github/workflows/workbook.yml']
+permissions:
+  contents: read
+jobs:
+  workbook:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+      - run: python -m pip install -r requirements.txt
+      - name: Download public Olist archive and verify source hashes
+        run: |
+          mkdir -p data/raw
+          curl -fLsS --retry 2 https://www.kaggle.com/api/v1/datasets/download/olistbr/brazilian-ecommerce -o "$RUNNER_TEMP/olist.zip"
+          unzip -q "$RUNNER_TEMP/olist.zip" -d data/raw
+          (cd data/raw && sha256sum -c ../../reports/findings/source.sha256)
+      - run: python pipeline.py
+      - run: python excel/build.py
+      - run: python excel/verify.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Olist-Intelligence
+          path: excel/Olist_Intelligence.xlsx

@@ -1,0 +1,189 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="792pt" height="410.4pt" viewBox="0 0 792 410.4" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.10.8, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 410.4 
+L 792 410.4 
+L 792 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 166.32 324.216 
+L 752.4 324.216 
+L 752.4 77.976 
+L 166.32 77.976 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="matplotlib.axis_1"/>
+   <g id="matplotlib.axis_2">
+    <g id="ytick_1">
+     <g id="text_1">
+      <text style="font-size: 10.34px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', 'Bitstream Vera Sans', sans-serif; text-anchor: end; fill: #262626" x="156.82" y="306.512852" transform="rotate(-0 156.82 306.512852)">Cool Stuff</text>
+     </g>
+    </g>
+    <g id="ytick_2">
+     <g id="text_2">
+      <text style="font-size: 10.34px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', 'Bitstream Vera Sans', sans-serif; text-anchor: end; fill: #262626" x="156.82" y="277.516149" transform="rotate(-0 156.82 277.516149)">Housewares</text>
+     </g>
+    </g>
+    <g id="ytick_3">
+     <g id="text_3">
+      <text style="font-size: 10.34px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', 'Bitstream Vera Sans', sans-serif; text-anchor: end; fill: #262626" x="156.82" y="248.519446" transform="rotate(-0 156.82 248.519446)">Furniture Decor</text>
+     </g>
+    </g>
+    <g id="ytick_4">
+     <g id="text_4">
+      <text style="font-size: 10.34px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', 'Bitstream Vera Sans', sans-serif; text-anchor: end; fill: #262626" x="156.82" y="219.522744" transform="rotate(-0 156.82 219.522744)">Computers Accessories</text>
+     </g>
+    </g>
+    <g id="ytick_5">
+     <g id="text_5">
+      <text style="font-size: 10.34px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', 'Bitstream Vera Sans', sans-serif; text-anchor: end; fill: #262626" x="156.82" y="190.526041" transform="rotate(-0 156.82 190.526041)">Sports Leisure</text>
+     </g>
+    </g>
+    <g id="ytick_6">
+     <g id="text_6">
+      <text style="font-size: 10.34px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', 'Bitstream Vera Sans', sans-serif; text-anchor: end; fill: #262626" x="156.82" y="161.529338" transform="rotate(-0 156.82 161.529338)">Bed Bath Table</text>
+     </g>
+    </g>
+    <g id="ytick_7">
+     <g id="text_7">
+      <text style="font-size: 10.34px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', 'Bitstream Vera Sans', sans-serif; text-anchor: end; fill: #262626" x="156.82" y="132.532635" transform="rotate(-0 156.82 132.532635)">Watches Gifts</text>
+     </g>
+    </g>
+    <g id="ytick_8">
+     <g id="text_8">
+      <text style="font-size: 10.34px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', 'Bitstream Vera Sans', sans-serif; text-anchor: end; fill: #262626" x="156.82" y="103.535932" transform="rotate(-0 156.82 103.535932)">Health Beauty</text>
+     </g>
+    </g>
+   </g>
+   <g id="patch_3">
+    <path d="M 166.32 313.023273 
+L 398.333118 313.023273 
+L 398.333118 292.145647 
+L 166.32 292.145647 
+z
+" clip-path="url(#p3c56c356ff)" style="fill: #b0dad5; stroke: #ffffff; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 166.32 284.02657 
+L 400.395667 284.02657 
+L 400.395667 263.148944 
+L 166.32 263.148944 
+z
+" clip-path="url(#p3c56c356ff)" style="fill: #b0dad5; stroke: #ffffff; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 166.32 255.029867 
+L 437.010681 255.029867 
+L 437.010681 234.152241 
+L 166.32 234.152241 
+z
+" clip-path="url(#p3c56c356ff)" style="fill: #b0dad5; stroke: #ffffff; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 166.32 226.033164 
+L 504.190586 226.033164 
+L 504.190586 205.155538 
+L 166.32 205.155538 
+z
+" clip-path="url(#p3c56c356ff)" style="fill: #b0dad5; stroke: #ffffff; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 166.32 197.036462 
+L 529.308035 197.036462 
+L 529.308035 176.158836 
+L 166.32 176.158836 
+z
+" clip-path="url(#p3c56c356ff)" style="fill: #b0dad5; stroke: #ffffff; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 166.32 168.039759 
+L 555.45257 168.039759 
+L 555.45257 147.162133 
+L 166.32 147.162133 
+z
+" clip-path="url(#p3c56c356ff)" style="fill: #b0dad5; stroke: #ffffff; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 166.32 139.043056 
+L 609.620623 139.043056 
+L 609.620623 118.16543 
+L 166.32 118.16543 
+z
+" clip-path="url(#p3c56c356ff)" style="fill: #b0dad5; stroke: #ffffff; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 166.32 110.046353 
+L 635.184 110.046353 
+L 635.184 89.168727 
+L 166.32 89.168727 
+z
+" clip-path="url(#p3c56c356ff)" style="fill: #05796f; stroke: #ffffff; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_9">
+    <text style="font-size: 10px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', 'Bitstream Vera Sans', sans-serif; text-anchor: start; fill: #15314c" x="403.333118" y="305.343835" transform="rotate(-0 403.333118 305.343835)">R$ 610,204</text>
+   </g>
+   <g id="text_10">
+    <text style="font-size: 10px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', 'Bitstream Vera Sans', sans-serif; text-anchor: start; fill: #15314c" x="405.395667" y="276.347132" transform="rotate(-0 405.395667 276.347132)">R$ 615,629</text>
+   </g>
+   <g id="text_11">
+    <text style="font-size: 10px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', 'Bitstream Vera Sans', sans-serif; text-anchor: start; fill: #15314c" x="442.010681" y="247.350429" transform="rotate(-0 442.010681 247.350429)">R$ 711,928</text>
+   </g>
+   <g id="text_12">
+    <text style="font-size: 10px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', 'Bitstream Vera Sans', sans-serif; text-anchor: start; fill: #15314c" x="509.190586" y="218.353726" transform="rotate(-0 509.190586 218.353726)">R$ 888,614</text>
+   </g>
+   <g id="text_13">
+    <text style="font-size: 10px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', 'Bitstream Vera Sans', sans-serif; text-anchor: start; fill: #15314c" x="534.308035" y="189.357024" transform="rotate(-0 534.308035 189.357024)">R$ 954,674</text>
+   </g>
+   <g id="text_14">
+    <text style="font-size: 10px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', 'Bitstream Vera Sans', sans-serif; text-anchor: start; fill: #15314c" x="560.45257" y="160.360321" transform="rotate(-0 560.45257 160.360321)">R$ 1,023,435</text>
+   </g>
+   <g id="text_15">
+    <text style="font-size: 10px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', 'Bitstream Vera Sans', sans-serif; text-anchor: start; fill: #15314c" x="614.620623" y="131.363618" transform="rotate(-0 614.620623 131.363618)">R$ 1,165,899</text>
+   </g>
+   <g id="text_16">
+    <text style="font-size: 10px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', 'Bitstream Vera Sans', sans-serif; text-anchor: start; fill: #15314c" x="640.184" y="102.366915" transform="rotate(-0 640.184 102.366915)">R$ 1,233,132</text>
+   </g>
+  </g>
+  <g id="text_17">
+   <text style="font-weight: 700; font-size: 10px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', 'Bitstream Vera Sans', sans-serif; text-anchor: start; fill: #05796f" x="35.64" y="27.4968" transform="rotate(-0 35.64 27.4968)">OLIST     /     BRAZIL                                      DELIVERED PURCHASES</text>
+  </g>
+  <g id="text_18">
+   <text style="font-weight: 700; font-size: 17px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', 'Bitstream Vera Sans', sans-serif; text-anchor: start; fill: #15314c" x="35.64" y="57.456" transform="rotate(-0 35.64 57.456)">Leading categories · item sales</text>
+  </g>
+  <g id="text_19">
+   <text style="font-size: 10px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', 'Bitstream Vera Sans', sans-serif; text-anchor: start; fill: #15314c" x="35.64" y="373.0536" transform="rotate(-0 35.64 373.0536)">The first three categories represent 25.9% of sales. Freight is excluded.</text>
+  </g>
+  <g id="text_20">
+   <text style="font-size: 9px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', 'Bitstream Vera Sans', sans-serif; text-anchor: start; fill: #557082" x="35.64" y="396.036" transform="rotate(-0 35.64 396.036)">Source: Olist Brazilian E-Commerce Public Dataset   •   September 2016 – August 2018</text>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p3c56c356ff">
+   <rect x="166.32" y="77.976" width="586.08" height="246.24"/>
+  </clipPath>
+ </defs>
+</svg>

@@ -50,12 +50,8 @@ class PipelineTests(unittest.TestCase):
                 [["a", 20, "card"], ["a", 10, "voucher"]],
                 columns=["order_id", "payment_value", "payment_type"],
             ),
-            "order_reviews": pd.DataFrame(
-                {"order_id": ["a", "a"], "review_score": [3, 5]}
-            ),
-            "products": pd.DataFrame(
-                {"product_id": ["p"], "product_category_name": ["x"]}
-            ),
+            "order_reviews": pd.DataFrame({"order_id": ["a", "a"], "review_score": [3, 5]}),
+            "products": pd.DataFrame({"product_id": ["p"], "product_category_name": ["x"]}),
             "product_category_name_translation": pd.DataFrame(
                 {
                     "product_category_name": ["y"],
@@ -70,9 +66,7 @@ class PipelineTests(unittest.TestCase):
         self.assertEqual(orders.order_id.tolist(), ["a"])
         row = orders.iloc[0]
         self.assertEqual((row.revenue, row.freight, row.payment_value), (25, 5, 30))
-        self.assertEqual(
-            (row.payment_type, row.review_score, row.is_late), ("mixed", 4, 0)
-        )
+        self.assertEqual((row.payment_type, row.review_score, row.is_late), ("mixed", 4, 0))
         self.assertEqual(tables["fact_items"].category.tolist(), ["unknown", "unknown"])
         self.assertEqual(tables["rfm"].monetary.tolist(), [25])
 
@@ -89,9 +83,7 @@ class PipelineTests(unittest.TestCase):
         orders = pd.DataFrame(
             {
                 "customer_unique_id": list("abcdeeff"),
-                "order_purchase_timestamp": pd.to_datetime(
-                    ["2018-01-01"] * 3 + ["2018-02-01"] * 5
-                ),
+                "order_purchase_timestamp": pd.to_datetime(["2018-01-01"] * 3 + ["2018-02-01"] * 5),
                 "order_id": range(8),
                 "revenue": [5, 5, 5, 100, 50, 50, 50, 50],
             }
@@ -106,9 +98,7 @@ class PipelineTests(unittest.TestCase):
         pd.DataFrame(
             {"order_month": ["2017-10", "2017-12", "2018-01"], "revenue": [10, 20, 30]}
         ).to_sql("fact_orders", engine, index=False)
-        query = split_queries(Path("sql/analysis.sql").read_text(encoding="utf-8"))[2][
-            2
-        ]
+        query = split_queries(Path("sql/analysis.sql").read_text(encoding="utf-8"))[2][2]
         frame, _ = run_query(engine, query)
         self.assertTrue(pd.isna(frame.mom_growth_pct.iloc[1]))
         self.assertEqual(frame.mom_growth_pct.iloc[2], 50)

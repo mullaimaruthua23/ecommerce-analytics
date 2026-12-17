@@ -1,11 +1,12 @@
 """Produce a self-contained, accessible SVG from order-level metrics."""
 
 from html import escape
+from pathlib import Path
 
 import pandas as pd
 
 
-def dashboard(orders, path):
+def dashboard(orders: pd.DataFrame, path: Path) -> None:
     monthly = orders.groupby("order_month").revenue.sum().sort_index()
     scores = orders.groupby("is_late").review_score.mean()
     states = orders.groupby("customer_state").is_late.sum().nlargest(5)
