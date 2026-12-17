@@ -45,31 +45,31 @@ No rows.
 
 ```
                         order_id  review_count
-cf73e2cb1f4a9480ed70c154da3d954a             2
-169d7e0fd71d624d306f132acd791cbe             2
-1c308eca3f339414a92e518e2a2e5ee9             2
-2002ea16e75277eaa0b5d78632048540             2
-1d297b4800ed1a3c5b0944d84c01ee99             2
+0035246a40f520710769010f752e7507             2
+013056cfe49763c6f66bda03396c5ee3             2
 0176a6846bcb3b0d3aa3116a9a768597             2
-b6e5aa946acc4e29e7069510f28a0bce             2
-5040757d4e06a4be96d3827b860b4e7c             2
-80446aee36e09ebf4cb79585f6c9ce61             2
-45390ff93f092f0de1524d486a172c33             2
-0e457aee274ec7e2e18d25ab6d212921             2
-fd61441ba2a7b57e6342862e779b10b0             2
-4703440eb9289d3769819920e98ec061             2
-2daee070f2042c8b7a8e9fdde778a31a             2
-076d991923ee938761994a4255f5c5da             2
-98c977c116f7779360e9fecffd3860b6             2
-3df55fc07ff463109ce0422439693aee             2
+02355020fd0a40a0d56df9f6ff060413             2
+029863af4b968de1e5d6a82782e662f5             2
+02e0b68852217f5715fb9cc885829454             2
+02e723e8edb4a123d414f56cc9c4665e             2
+03515a836bb855b03f7df9dee520a8fc             2
+03c939fd7fd3b38f8485a0f95798f1f6             3
+03eba6d9fef8f5b3e811d4b5a7cca9cd             2
+04f1827088d972a62224f5203a071500             2
+0544030711e50ec2cb6c15764d22891a             2
+05452881e2846549b81d39249bb66ad7             2
+056bfadd41b8600ad5ecfef2ac132188             2
+059bbeb3477ed66fd7e670c3f879009a             2
+06b2c7035561ef12b16045ef4bf459e2             2
 0715dfcf2383aa72c181d8b47f6cb589             2
-f0fbc60d51bb40c156688d9ce008237f             2
-c88b1d1b157a9999ce368f218a407141             3
-2acfdc5131ff2cf4433e668454c9784c             2
-1544b91291000836c72384f035436fbf             2
-e832fe7f7808b5f981ee02746681d40e             2
-f63a31c3349b87273468ff7e66852056             2
-cc1b834e8d019a8c71e3c3b1a23edc61             2
+073fa4be4665f397a289842b1053229c             2
+0749426d1c48fe5943cbdf1316ace0aa             2
+075a544c5f4ed4bb75f82b160465fe76             2
+076d991923ee938761994a4255f5c5da             2
+08bf75dcf867b9f13026785053e87052             2
+08c01d43e93f5c485f48758550d41eb9             2
+095e9e0811476409362d72fa70d73a6c             2
+097abce97e431993434adabc1aaec4e4             2
 ```
 
 (first 25 rows shown, more exist)
@@ -132,22 +132,22 @@ order_status  orders_without_items
 ## Q19: Which timestamps are missing, by order status?
 
 ```
-order_status  orders no_approved_date no_carrier_date no_delivery_date
-   delivered   96478               14               2                8
-     shipped    1107                0               0             1107
-    canceled     625              141             550              619
- unavailable     609                0             609              609
-    invoiced     314                0             314              314
-  processing     301                0             301              301
-     created       5                5               5                5
-    approved       2                0               2                2
+order_status  orders  no_approved_date  no_carrier_date  no_delivery_date
+   delivered   96478                14                2                 8
+     shipped    1107                 0                0              1107
+    canceled     625               141              550               619
+ unavailable     609                 0              609               609
+    invoiced     314                 0              314               314
+  processing     301                 0              301               301
+     created       5                 5                5                 5
+    approved       2                 0                2                 2
 ```
 
 ## Q20: Which product attributes are missing or zero?
 
 ```
- products no_category no_weight no_length no_height no_width zero_weight
-    32951         610         2         2         2        2           4
+ products  no_category  no_weight  no_length  no_height  no_width  zero_weight
+    32951          610          2          2          2         2            4
 ```
 
 ## Q21: Which product categories have no English translation?
@@ -161,22 +161,22 @@ portateis_cozinha_e_preparadores_de_alimentos        10
 ## Q22: How many orders have impossible date sequences?
 
 ```
-delivered_before_purchase carrier_pickup_before_purchase delivered_before_carrier_pickup estimate_before_purchase
-                        0                            166                              23                        0
+ delivered_before_purchase  carrier_pickup_before_purchase  delivered_before_carrier_pickup  estimate_before_purchase
+                         0                             166                               23                         0
 ```
 
 ## Q23: How long do deliveries take, and how extreme are the slowest?
 
 ```
- delivered_orders  min_days avg_days  max_days over_60_days over_100_days
-            96470         0     12.5       210          298            64
+ delivered_orders  min_days  avg_days  max_days  over_60_days  over_100_days
+            96470         0      12.5       210           298             64
 ```
 
 ## Q24: What does the price and freight distribution look like?
 
 ```
- item_rows  min_price  avg_price  max_price non_positive_price zero_freight  max_freight freight_above_price
-    112650       0.85     120.65     6735.0                  0          383       409.68                4124
+ item_rows  min_price  avg_price  max_price  non_positive_price  zero_freight  max_freight  freight_above_price
+    112650       0.85     120.65     6735.0                   0           383       409.68                 4124
 ```
 
 ## Q25: Which 10 items have the highest prices? (outlier review)
@@ -209,19 +209,19 @@ b239ca7cd485940b31882363b52e6674 dd113cb02b2af9c8e5787e8f1f0722f6 4059.00       
 ## Q27: Do payments match items + freight per order?
 
 ```
- orders_compared mismatched_orders  net_difference
-           98665               380         2870.39
+ orders_compared  mismatched_orders  net_difference
+           98665                303         2870.39
 ```
 
 ## Q28: How are payment types used, and are there zero-value payments?
 
 ```
-payment_type  payments zero_value_payments  total_paid
- credit_card     76795                   0 12542084.19
-      boleto     19784                   0  2869361.27
-     voucher      5775                   6   379436.87
-  debit_card      1529                   0   217989.79
- not_defined         3                   3        0.00
+payment_type  payments  zero_value_payments  total_paid
+ credit_card     76795                    0 12542084.19
+      boleto     19784                    0  2869361.27
+     voucher      5775                    6   379436.87
+  debit_card      1529                    0   217989.79
+ not_defined         3                    3        0.00
 ```
 
 ## Q29: Is (order_id, order_item_id) unique in raw_order_items?
@@ -264,15 +264,15 @@ payments without an order              0
 ## Q34: How many orders in fact_orders have no review score?
 
 ```
- orders orders_without_review pct_without_review
-  96470                   646               0.67
+ orders  orders_without_review  pct_without_review
+  96470                    646                0.67
 ```
 
 ## Q35: How much revenue sits in the 'unknown' category?
 
 ```
- item_rows unknown_items pct_items_unknown  unknown_revenue
-    110189          1559              1.41        175967.21
+ item_rows  unknown_items  pct_items_unknown  unknown_revenue
+    110189           1559               1.41        175967.21
 ```
 
 ## Q36: Which orders have an impossible delivery chronology? (detail for Q22)
