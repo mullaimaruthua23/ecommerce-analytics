@@ -16,7 +16,7 @@
 SELECT
     order_status,
     COUNT(*) AS orders,
-    ROUND(100 * COUNT(*) / SUM(COUNT(*)) OVER (), 2) AS pct
+    ROUND(100.0 * COUNT(*) / SUM(COUNT(*)) OVER (), 2) AS pct
 FROM raw_orders
 GROUP BY order_status
 ORDER BY orders DESC;
@@ -181,10 +181,10 @@ GROUP BY p.product_category_name;
 
 -- Q22: How many orders have impossible date sequences?
 SELECT
-    SUM(CAST(order_delivered_customer_date AS DATETIME) < CAST(order_purchase_timestamp AS DATETIME)) AS delivered_before_purchase,
-    SUM(CAST(order_delivered_carrier_date AS DATETIME) < CAST(order_purchase_timestamp AS DATETIME)) AS carrier_pickup_before_purchase,
-    SUM(CAST(order_delivered_customer_date AS DATETIME) < CAST(order_delivered_carrier_date AS DATETIME)) AS delivered_before_carrier_pickup,
-    SUM(CAST(order_estimated_delivery_date AS DATETIME) < CAST(order_purchase_timestamp AS DATETIME)) AS estimate_before_purchase
+    SUM(order_delivered_customer_date < order_purchase_timestamp) AS delivered_before_purchase,
+    SUM(order_delivered_carrier_date < order_purchase_timestamp) AS carrier_pickup_before_purchase,
+    SUM(order_delivered_customer_date < order_delivered_carrier_date) AS delivered_before_carrier_pickup,
+    SUM(order_estimated_delivery_date < order_purchase_timestamp) AS estimate_before_purchase
 FROM raw_orders;
 
 
@@ -198,8 +198,8 @@ SELECT
     SUM(days > 100) AS over_100_days
 FROM (
     SELECT DATEDIFF(
-               CAST(order_delivered_customer_date AS DATETIME),
-               CAST(order_purchase_timestamp AS DATETIME)
+               order_delivered_customer_date,
+               order_purchase_timestamp
            ) AS days
     FROM raw_orders
     WHERE order_status = 'delivered'
@@ -252,7 +252,7 @@ pay AS (
 )
 SELECT
     COUNT(*) AS orders_compared,
-    SUM(ABS(i.items_total - p.paid_total) > 0.01) AS mismatched_orders,
+    SUM(ROUND(ABS(i.items_total - p.paid_total), 2) > 0.01) AS mismatched_orders,
     ROUND(SUM(p.paid_total - i.items_total), 2) AS net_difference
 FROM items i
 JOIN pay p ON p.order_id = i.order_id;
@@ -375,11 +375,11 @@ FROM raw_orders
 WHERE
     (
         order_delivered_carrier_date IS NOT NULL
-        AND CAST(order_delivered_carrier_date AS DATETIME) < CAST(order_purchase_timestamp AS DATETIME)
+        AND order_delivered_carrier_date < order_purchase_timestamp
     )
     OR
     (
         order_delivered_customer_date IS NOT NULL
-        AND CAST(order_delivered_customer_date AS DATETIME) < CAST(order_purchase_timestamp AS DATETIME)
+        AND order_delivered_customer_date < order_purchase_timestamp
     )
 LIMIT 50;

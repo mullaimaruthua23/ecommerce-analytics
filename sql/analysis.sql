@@ -30,20 +30,18 @@ WITH monthly_sales AS (
         SUM(revenue) AS monthly_revenue
     FROM fact_orders
     GROUP BY order_month
+), previous AS (
+    SELECT order_month, monthly_revenue,
+           LAG(monthly_revenue) OVER (ORDER BY order_month) AS prior_sales,
+           LAG(order_month) OVER (ORDER BY order_month) AS prior_month
+    FROM monthly_sales
 )
-SELECT
-    order_month,
-    ROUND(monthly_revenue, 2) AS monthly_revenue,
-    ROUND(
-        (
-            monthly_revenue
-            - LAG(monthly_revenue) OVER (ORDER BY order_month)
-        )
-        / LAG(monthly_revenue) OVER (ORDER BY order_month)
-        * 100,
-        2
-    ) AS mom_growth_pct
-FROM monthly_sales
+SELECT order_month, ROUND(monthly_revenue, 2) AS monthly_revenue,
+       CASE WHEN (SUBSTR(order_month, 1, 4) - SUBSTR(prior_month, 1, 4)) * 12
+                 + SUBSTR(order_month, 6, 2) - SUBSTR(prior_month, 6, 2) = 1
+            THEN ROUND(100.0 * (monthly_revenue - prior_sales) / NULLIF(prior_sales, 0), 2)
+       END AS mom_growth_pct
+FROM previous
 ORDER BY order_month;
 
 
@@ -64,6 +62,7 @@ SELECT
     SUM(is_late) AS late_orders,
     ROUND(AVG(is_late) * 100, 2) AS late_delivery_pct
 FROM fact_orders
+WHERE is_late IS NOT NULL
 GROUP BY customer_state
 ORDER BY late_delivery_pct DESC;
 
@@ -77,7 +76,7 @@ SELECT
     COUNT(*) AS total_orders,
     ROUND(AVG(review_score), 2) AS average_review_score
 FROM fact_orders
-WHERE review_score IS NOT NULL
+WHERE review_score IS NOT NULL AND is_late IS NOT NULL
 GROUP BY is_late
 ORDER BY is_late;
 
@@ -109,7 +108,7 @@ SELECT
     product_rank
 FROM ranked_products
 WHERE product_rank <= 5
-ORDER BY category, product_rank;
+ORDER BY category, product_rank, product_id;
 
 
 -- Q8: Revenue by RFM customer segment

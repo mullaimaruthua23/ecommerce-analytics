@@ -6,29 +6,28 @@ A query starts at a comment line like:  -- Q14: Some question?
 Usage (from the project folder):
     python run_audit.py sql/data_quality.sql docs/audit_results.md
 
-Needs .env with MYSQL_PASSWORD, same as build_master.py.
+Defaults to the project database. AUDIT_DB_URL can override it.
 """
+
 import os
 import re
 import sys
 from pathlib import Path
-from urllib.parse import quote_plus
 
 import pandas as pd
 from dotenv import load_dotenv
 from sqlalchemy import create_engine, text
+from sqlalchemy.exc import SQLAlchemyError
+
+from load_raw import get_engine as project_engine
 
 MAX_ROWS = 25  # rows kept per query (long lists are cut)
 
 
 def get_engine():
-    """Connect to MySQL using the password from .env. AUDIT_DB_URL overrides it (for testing)."""
     load_dotenv()
     url = os.getenv("AUDIT_DB_URL")
-    if url:
-        return create_engine(url)
-    password = quote_plus(os.getenv("MYSQL_PASSWORD"))
-    return create_engine(f"mysql+pymysql://root:{password}@localhost:3306/olist")
+    return create_engine(url) if url else project_engine()
 
 
 def split_queries(sql_text):
@@ -66,10 +65,16 @@ def main():
 
     sql_path, out_path = Path(sys.argv[1]), Path(sys.argv[2])
     queries = split_queries(sql_path.read_text(encoding="utf-8"))
-    engine = get_engine()
+    write_report(get_engine(), queries, sql_path, out_path)
+
+
+def write_report(engine, queries, sql_path, out_path):
+    if not queries:
+        raise ValueError("No numbered queries found")
+    failures = []
 
     out = [
-        "# Audit results",
+        "# Business results" if sql_path.name == "analysis.sql" else "# Audit results",
         "",
         f"Source: `{sql_path.name}`. At most {MAX_ROWS} rows are kept per query.",
         "",
@@ -82,16 +87,19 @@ def main():
                 out += ["No rows.", ""]
                 print(f"{name}: no rows")
             else:
-                out += ["```", df.to_string(index=False), "```", ""]
+                out += ["```", df.to_string(index=False, na_rep="—"), "```", ""]
                 if more:
                     out += [f"(first {MAX_ROWS} rows shown, more exist)", ""]
                 print(f"{name}: {len(df)} rows")
-        except Exception as exc:  # keep going, show the error in the file
+        except SQLAlchemyError as exc:  # keep going, show the error in the file
+            failures.append(name)
             out += [f"ERROR: {exc}", ""]
             print(f"{name}: ERROR {str(exc)[:80]}")
 
     out_path.parent.mkdir(parents=True, exist_ok=True)
     out_path.write_text("\n".join(out), encoding="utf-8")
+    if failures:
+        raise RuntimeError(f"Failed queries: {failures}")
     print(f"\nSaved {len(queries)} query results to {out_path}")
 
 
