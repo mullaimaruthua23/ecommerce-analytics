@@ -1,0 +1,221 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="792pt" height="410.4pt" viewBox="0 0 792 410.4" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.10.8, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 410.4 
+L 792 410.4 
+L 792 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 166.32 324.216 
+L 752.4 324.216 
+L 752.4 77.976 
+L 166.32 77.976 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="matplotlib.axis_1"/>
+   <g id="matplotlib.axis_2">
+    <g id="ytick_1">
+     <g id="text_1">
+      <text style="font-size: 10.34px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', 'Bitstream Vera Sans', sans-serif; text-anchor: end; fill: #262626" x="156.82" y="308.660756" transform="rotate(-0 156.82 308.660756)">Decile 10</text>
+     </g>
+    </g>
+    <g id="ytick_2">
+     <g id="text_2">
+      <text style="font-size: 10.34px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', 'Bitstream Vera Sans', sans-serif; text-anchor: end; fill: #262626" x="156.82" y="285.630453" transform="rotate(-0 156.82 285.630453)">Decile 9</text>
+     </g>
+    </g>
+    <g id="ytick_3">
+     <g id="text_3">
+      <text style="font-size: 10.34px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', 'Bitstream Vera Sans', sans-serif; text-anchor: end; fill: #262626" x="156.82" y="262.60015" transform="rotate(-0 156.82 262.60015)">Decile 8</text>
+     </g>
+    </g>
+    <g id="ytick_4">
+     <g id="text_4">
+      <text style="font-size: 10.34px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', 'Bitstream Vera Sans', sans-serif; text-anchor: end; fill: #262626" x="156.82" y="239.569847" transform="rotate(-0 156.82 239.569847)">Decile 7</text>
+     </g>
+    </g>
+    <g id="ytick_5">
+     <g id="text_5">
+      <text style="font-size: 10.34px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', 'Bitstream Vera Sans', sans-serif; text-anchor: end; fill: #262626" x="156.82" y="216.539544" transform="rotate(-0 156.82 216.539544)">Decile 6</text>
+     </g>
+    </g>
+    <g id="ytick_6">
+     <g id="text_6">
+      <text style="font-size: 10.34px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', 'Bitstream Vera Sans', sans-serif; text-anchor: end; fill: #262626" x="156.82" y="193.509241" transform="rotate(-0 156.82 193.509241)">Decile 5</text>
+     </g>
+    </g>
+    <g id="ytick_7">
+     <g id="text_7">
+      <text style="font-size: 10.34px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', 'Bitstream Vera Sans', sans-serif; text-anchor: end; fill: #262626" x="156.82" y="170.478938" transform="rotate(-0 156.82 170.478938)">Decile 4</text>
+     </g>
+    </g>
+    <g id="ytick_8">
+     <g id="text_8">
+      <text style="font-size: 10.34px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', 'Bitstream Vera Sans', sans-serif; text-anchor: end; fill: #262626" x="156.82" y="147.448635" transform="rotate(-0 156.82 147.448635)">Decile 3</text>
+     </g>
+    </g>
+    <g id="ytick_9">
+     <g id="text_9">
+      <text style="font-size: 10.34px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', 'Bitstream Vera Sans', sans-serif; text-anchor: end; fill: #262626" x="156.82" y="124.418332" transform="rotate(-0 156.82 124.418332)">Decile 2</text>
+     </g>
+    </g>
+    <g id="ytick_10">
+     <g id="text_10">
+      <text style="font-size: 10.34px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', 'Bitstream Vera Sans', sans-serif; text-anchor: end; fill: #262626" x="156.82" y="101.388029" transform="rotate(-0 156.82 101.388029)">Decile 1</text>
+     </g>
+    </g>
+   </g>
+   <g id="patch_3">
+    <path d="M 166.32 313.023273 
+L 181.378406 313.023273 
+L 181.378406 296.441455 
+L 166.32 296.441455 
+z
+" clip-path="url(#p3c56c356ff)" style="fill: #b0dad5; stroke: #ffffff; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 166.32 289.99297 
+L 192.558131 289.99297 
+L 192.558131 273.411152 
+L 166.32 273.411152 
+z
+" clip-path="url(#p3c56c356ff)" style="fill: #b0dad5; stroke: #ffffff; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 166.32 266.962667 
+L 203.737857 266.962667 
+L 203.737857 250.380848 
+L 166.32 250.380848 
+z
+" clip-path="url(#p3c56c356ff)" style="fill: #b0dad5; stroke: #ffffff; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 166.32 243.932364 
+L 215.031661 243.932364 
+L 215.031661 227.350545 
+L 166.32 227.350545 
+z
+" clip-path="url(#p3c56c356ff)" style="fill: #b0dad5; stroke: #ffffff; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 166.32 220.902061 
+L 229.291515 220.902061 
+L 229.291515 204.320242 
+L 166.32 204.320242 
+z
+" clip-path="url(#p3c56c356ff)" style="fill: #b0dad5; stroke: #ffffff; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 166.32 197.871758 
+L 245.718867 197.871758 
+L 245.718867 181.289939 
+L 166.32 181.289939 
+z
+" clip-path="url(#p3c56c356ff)" style="fill: #b0dad5; stroke: #ffffff; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 166.32 174.841455 
+L 265.226347 174.841455 
+L 265.226347 158.259636 
+L 166.32 158.259636 
+z
+" clip-path="url(#p3c56c356ff)" style="fill: #b0dad5; stroke: #ffffff; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 166.32 151.811152 
+L 292.491188 151.811152 
+L 292.491188 135.229333 
+L 166.32 135.229333 
+z
+" clip-path="url(#p3c56c356ff)" style="fill: #b0dad5; stroke: #ffffff; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_11">
+    <path d="M 166.32 128.780848 
+L 343.370347 128.780848 
+L 343.370347 112.19903 
+L 166.32 112.19903 
+z
+" clip-path="url(#p3c56c356ff)" style="fill: #b0dad5; stroke: #ffffff; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_12">
+    <path d="M 166.32 105.750545 
+L 635.184 105.750545 
+L 635.184 89.168727 
+L 166.32 89.168727 
+z
+" clip-path="url(#p3c56c356ff)" style="fill: #05796f; stroke: #ffffff; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_11">
+    <text style="font-size: 10px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', 'Bitstream Vera Sans', sans-serif; text-anchor: start; fill: #15314c" x="186.378406" y="307.491739" transform="rotate(-0 186.378406 307.491739)">1.32%</text>
+   </g>
+   <g id="text_12">
+    <text style="font-size: 10px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', 'Bitstream Vera Sans', sans-serif; text-anchor: start; fill: #15314c" x="197.558131" y="284.461436" transform="rotate(-0 197.558131 284.461436)">2.30%</text>
+   </g>
+   <g id="text_13">
+    <text style="font-size: 10px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', 'Bitstream Vera Sans', sans-serif; text-anchor: start; fill: #15314c" x="208.737857" y="261.431133" transform="rotate(-0 208.737857 261.431133)">3.28%</text>
+   </g>
+   <g id="text_14">
+    <text style="font-size: 10px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', 'Bitstream Vera Sans', sans-serif; text-anchor: start; fill: #15314c" x="220.031661" y="238.40083" transform="rotate(-0 220.031661 238.40083)">4.27%</text>
+   </g>
+   <g id="text_15">
+    <text style="font-size: 10px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', 'Bitstream Vera Sans', sans-serif; text-anchor: start; fill: #15314c" x="234.291515" y="215.370527" transform="rotate(-0 234.291515 215.370527)">5.52%</text>
+   </g>
+   <g id="text_16">
+    <text style="font-size: 10px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', 'Bitstream Vera Sans', sans-serif; text-anchor: start; fill: #15314c" x="250.718867" y="192.340223" transform="rotate(-0 250.718867 192.340223)">6.96%</text>
+   </g>
+   <g id="text_17">
+    <text style="font-size: 10px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', 'Bitstream Vera Sans', sans-serif; text-anchor: start; fill: #15314c" x="270.226347" y="169.30992" transform="rotate(-0 270.226347 169.30992)">8.67%</text>
+   </g>
+   <g id="text_18">
+    <text style="font-size: 10px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', 'Bitstream Vera Sans', sans-serif; text-anchor: start; fill: #15314c" x="297.491188" y="146.279617" transform="rotate(-0 297.491188 146.279617)">11.06%</text>
+   </g>
+   <g id="text_19">
+    <text style="font-size: 10px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', 'Bitstream Vera Sans', sans-serif; text-anchor: start; fill: #15314c" x="348.370347" y="123.249314" transform="rotate(-0 348.370347 123.249314)">15.52%</text>
+   </g>
+   <g id="text_20">
+    <text style="font-size: 10px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', 'Bitstream Vera Sans', sans-serif; text-anchor: start; fill: #15314c" x="640.184" y="100.219011" transform="rotate(-0 640.184 100.219011)">41.10%</text>
+   </g>
+  </g>
+  <g id="text_21">
+   <text style="font-weight: 700; font-size: 10px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', 'Bitstream Vera Sans', sans-serif; text-anchor: start; fill: #05796f" x="35.64" y="27.4968" transform="rotate(-0 35.64 27.4968)">OLIST     /     BRAZIL                                      DELIVERED PURCHASES</text>
+  </g>
+  <g id="text_22">
+   <text style="font-weight: 700; font-size: 17px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', 'Bitstream Vera Sans', sans-serif; text-anchor: start; fill: #15314c" x="35.64" y="57.456" transform="rotate(-0 35.64 57.456)">Share of sales by spending decile</text>
+  </g>
+  <g id="text_23">
+   <text style="font-size: 10px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', 'Bitstream Vera Sans', sans-serif; text-anchor: start; fill: #15314c" x="35.64" y="373.0536" transform="rotate(-0 35.64 373.0536)">Each group contains roughly one tenth of buyers. Decile 1 contains the highest spenders.</text>
+  </g>
+  <g id="text_24">
+   <text style="font-size: 9px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', 'Bitstream Vera Sans', sans-serif; text-anchor: start; fill: #557082" x="35.64" y="396.036" transform="rotate(-0 35.64 396.036)">Source: Olist Brazilian E-Commerce Public Dataset   •   September 2016 – August 2018</text>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p3c56c356ff">
+   <rect x="166.32" y="77.976" width="586.08" height="246.24"/>
+  </clipPath>
+ </defs>
+</svg>

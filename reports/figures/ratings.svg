@@ -1,0 +1,186 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="792pt" height="410.4pt" viewBox="0 0 792 410.4" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.10.8, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 410.4 
+L 792 410.4 
+L 792 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 166.32 324.216 
+L 752.4 324.216 
+L 752.4 77.976 
+L 166.32 77.976 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="matplotlib.axis_1">
+    <g id="xtick_1">
+     <g id="text_1">
+      <text style="font-size: 10.34px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', 'Bitstream Vera Sans', sans-serif; text-anchor: middle; fill: #262626" x="239.79956" y="341.572784" transform="rotate(-0 239.79956 341.572784)">On time</text>
+     </g>
+    </g>
+    <g id="xtick_2">
+     <g id="text_2">
+      <text style="font-size: 10.34px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', 'Bitstream Vera Sans', sans-serif; text-anchor: middle; fill: #262626" x="386.173187" y="341.572784" transform="rotate(-0 386.173187 341.572784)">1–3 days</text>
+     </g>
+    </g>
+    <g id="xtick_3">
+     <g id="text_3">
+      <text style="font-size: 10.34px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', 'Bitstream Vera Sans', sans-serif; text-anchor: middle; fill: #262626" x="532.546813" y="341.572784" transform="rotate(-0 532.546813 341.572784)">4–7 days</text>
+     </g>
+    </g>
+    <g id="xtick_4">
+     <g id="text_4">
+      <text style="font-size: 10.34px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', 'Bitstream Vera Sans', sans-serif; text-anchor: middle; fill: #262626" x="678.92044" y="341.572784" transform="rotate(-0 678.92044 341.572784)">8+ days</text>
+     </g>
+    </g>
+   </g>
+   <g id="matplotlib.axis_2">
+    <g id="ytick_1">
+     <g id="line2d_1">
+      <path d="M 166.32 324.216 
+L 752.4 324.216 
+" clip-path="url(#p3c56c356ff)" style="fill: none; stroke: #e2ebf0; stroke-linecap: round"/>
+     </g>
+     <g id="text_5">
+      <text style="font-size: 10.34px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', 'Bitstream Vera Sans', sans-serif; text-anchor: end; fill: #262626" x="156.82" y="328.144392" transform="rotate(-0 156.82 328.144392)">0</text>
+     </g>
+    </g>
+    <g id="ytick_2">
+     <g id="line2d_2">
+      <path d="M 166.32 274.968 
+L 752.4 274.968 
+" clip-path="url(#p3c56c356ff)" style="fill: none; stroke: #e2ebf0; stroke-linecap: round"/>
+     </g>
+     <g id="text_6">
+      <text style="font-size: 10.34px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', 'Bitstream Vera Sans', sans-serif; text-anchor: end; fill: #262626" x="156.82" y="278.896392" transform="rotate(-0 156.82 278.896392)">1</text>
+     </g>
+    </g>
+    <g id="ytick_3">
+     <g id="line2d_3">
+      <path d="M 166.32 225.72 
+L 752.4 225.72 
+" clip-path="url(#p3c56c356ff)" style="fill: none; stroke: #e2ebf0; stroke-linecap: round"/>
+     </g>
+     <g id="text_7">
+      <text style="font-size: 10.34px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', 'Bitstream Vera Sans', sans-serif; text-anchor: end; fill: #262626" x="156.82" y="229.648392" transform="rotate(-0 156.82 229.648392)">2</text>
+     </g>
+    </g>
+    <g id="ytick_4">
+     <g id="line2d_4">
+      <path d="M 166.32 176.472 
+L 752.4 176.472 
+" clip-path="url(#p3c56c356ff)" style="fill: none; stroke: #e2ebf0; stroke-linecap: round"/>
+     </g>
+     <g id="text_8">
+      <text style="font-size: 10.34px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', 'Bitstream Vera Sans', sans-serif; text-anchor: end; fill: #262626" x="156.82" y="180.400392" transform="rotate(-0 156.82 180.400392)">3</text>
+     </g>
+    </g>
+    <g id="ytick_5">
+     <g id="line2d_5">
+      <path d="M 166.32 127.224 
+L 752.4 127.224 
+" clip-path="url(#p3c56c356ff)" style="fill: none; stroke: #e2ebf0; stroke-linecap: round"/>
+     </g>
+     <g id="text_9">
+      <text style="font-size: 10.34px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', 'Bitstream Vera Sans', sans-serif; text-anchor: end; fill: #262626" x="156.82" y="131.152392" transform="rotate(-0 156.82 131.152392)">4</text>
+     </g>
+    </g>
+    <g id="ytick_6">
+     <g id="line2d_6">
+      <path d="M 166.32 77.976 
+L 752.4 77.976 
+" clip-path="url(#p3c56c356ff)" style="fill: none; stroke: #e2ebf0; stroke-linecap: round"/>
+     </g>
+     <g id="text_10">
+      <text style="font-size: 10.34px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', 'Bitstream Vera Sans', sans-serif; text-anchor: end; fill: #262626" x="156.82" y="81.904392" transform="rotate(-0 156.82 81.904392)">5</text>
+     </g>
+    </g>
+   </g>
+   <g id="patch_3">
+    <path d="M 192.96 324.216 
+L 286.639121 324.216 
+L 286.639121 112.892832 
+L 192.96 112.892832 
+z
+" clip-path="url(#p3c56c356ff)" style="fill: #05796f; stroke: #ffffff; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 339.333626 324.216 
+L 433.012747 324.216 
+L 433.012747 162.140832 
+L 339.333626 162.140832 
+z
+" clip-path="url(#p3c56c356ff)" style="fill: #dc9766; stroke: #ffffff; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 485.707253 324.216 
+L 579.386374 324.216 
+L 579.386374 220.499712 
+L 485.707253 220.499712 
+z
+" clip-path="url(#p3c56c356ff)" style="fill: #d47146; stroke: #ffffff; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 632.080879 324.216 
+L 725.76 324.216 
+L 725.76 240.592896 
+L 632.080879 240.592896 
+z
+" clip-path="url(#p3c56c356ff)" style="fill: #ba492a; stroke: #ffffff; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_11">
+    <text style="font-size: 11.28px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', 'Bitstream Vera Sans', sans-serif; text-anchor: middle; fill: #15314c" x="239.79956" y="106.546944" transform="rotate(-0 239.79956 106.546944)">4.29</text>
+   </g>
+   <g id="text_12">
+    <text style="font-size: 11.28px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', 'Bitstream Vera Sans', sans-serif; text-anchor: middle; fill: #15314c" x="386.173187" y="155.794944" transform="rotate(-0 386.173187 155.794944)">3.29</text>
+   </g>
+   <g id="text_13">
+    <text style="font-size: 11.28px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', 'Bitstream Vera Sans', sans-serif; text-anchor: middle; fill: #15314c" x="532.546813" y="214.153825" transform="rotate(-0 532.546813 214.153825)">2.11</text>
+   </g>
+   <g id="text_14">
+    <text style="font-size: 11.28px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', 'Bitstream Vera Sans', sans-serif; text-anchor: middle; fill: #15314c" x="678.92044" y="234.247009" transform="rotate(-0 678.92044 234.247009)">1.70</text>
+   </g>
+  </g>
+  <g id="text_15">
+   <text style="font-weight: 700; font-size: 10px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', 'Bitstream Vera Sans', sans-serif; text-anchor: start; fill: #05796f" x="35.64" y="27.4968" transform="rotate(-0 35.64 27.4968)">OLIST     /     BRAZIL                                      DELIVERED PURCHASES</text>
+  </g>
+  <g id="text_16">
+   <text style="font-weight: 700; font-size: 17px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', 'Bitstream Vera Sans', sans-serif; text-anchor: start; fill: #15314c" x="35.64" y="57.456" transform="rotate(-0 35.64 57.456)">Mean review score by delay · 1 to 5</text>
+  </g>
+  <g id="text_17">
+   <text style="font-size: 10px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', 'Bitstream Vera Sans', sans-serif; text-anchor: start; fill: #15314c" x="35.64" y="373.0536" transform="rotate(-0 35.64 373.0536)">Order-level mean scores decline across these buckets. This unadjusted comparison does not establish causality.</text>
+  </g>
+  <g id="text_18">
+   <text style="font-size: 9px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', 'Bitstream Vera Sans', sans-serif; text-anchor: start; fill: #557082" x="35.64" y="396.036" transform="rotate(-0 35.64 396.036)">Source: Olist Brazilian E-Commerce Public Dataset   •   September 2016 – August 2018</text>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p3c56c356ff">
+   <rect x="166.32" y="77.976" width="586.08" height="246.24"/>
+  </clipPath>
+ </defs>
+</svg>

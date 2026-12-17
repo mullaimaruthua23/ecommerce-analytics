@@ -1,5 +1,6 @@
 """Shared database configuration and Olist source loader."""
 
+import logging
 import os
 from datetime import date
 from pathlib import Path
@@ -7,6 +8,9 @@ from pathlib import Path
 import pandas as pd
 from dotenv import load_dotenv
 from sqlalchemy import URL, create_engine, event
+from sqlalchemy.engine import Engine
+
+from src.olist_analytics.quality import Tables, validate
 
 RAW = Path("data/raw")
 OUT = Path("data/processed")
@@ -22,9 +26,9 @@ SOURCES = (
 )
 
 
-def get_engine():
+def get_engine(override: str | None = None) -> Engine:
     load_dotenv()
-    url = os.getenv("DATABASE_URL")
+    url = override or os.getenv("DATABASE_URL")
     if not url and os.getenv("MYSQL_PASSWORD"):
         url = URL.create(
             "mysql+pymysql",
@@ -41,36 +45,39 @@ def get_engine():
         def register_dates(connection, _):
             def datediff(end, start):
                 if end and start:
-                    return (
-                        date.fromisoformat(end[:10]) - date.fromisoformat(start[:10])
-                    ).days
+                    return (date.fromisoformat(end[:10]) - date.fromisoformat(start[:10])).days
 
             connection.create_function("DATEDIFF", 2, datediff)
 
     return engine
 
 
-def read_sources():
+def read_sources(raw: Path = RAW) -> Tables:
+    """Load eight CSVs preserving postal prefixes and validate before any writes."""
     files = {
-        name: RAW
-        / (f"olist_{name}_dataset.csv" if name != SOURCES[-1] else f"{name}.csv")
+        name: raw / (f"olist_{name}_dataset.csv" if name != SOURCES[-1] else f"{name}.csv")
         for name in SOURCES
     }
     missing = [str(path) for path in files.values() if not path.exists()]
     if missing:
-        raise FileNotFoundError(
-            "Extract the Olist archive first. Missing " + ", ".join(missing)
+        raise FileNotFoundError("Extract the Olist archive first. Missing " + ", ".join(missing))
+    data = {
+        name: pd.read_csv(
+            path, dtype={k: "str" for k in ["customer_zip_code_prefix", "seller_zip_code_prefix"]}
         )
-    return {name: pd.read_csv(path) for name, path in files.items()}
+        for name, path in files.items()
+    }
+    validate(data)
+    return data
 
 
-def save_tables(engine, tables):
+def save_tables(engine: Engine, tables: Tables) -> None:
     for name, frame in tables.items():
         frame.to_sql(name, engine, if_exists="replace", index=False, chunksize=5000)
-        print(name, len(frame))
+        logging.info("%s: %d rows", name, len(frame))
 
 
-def load_raw(engine, sources):
+def load_raw(engine: Engine, sources: Tables) -> None:
     save_tables(engine, {"raw_" + name: df for name, df in sources.items()})
 
 

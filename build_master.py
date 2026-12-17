@@ -3,9 +3,12 @@
 import pandas as pd
 
 from load_raw import OUT, get_engine, read_sources, save_tables
+from src.olist_analytics.quality import Tables, cents
 
 
-def customer_segments(orders):
+def customer_segments(orders: pd.DataFrame) -> pd.DataFrame:
+    """Midrank quintiles with tied frequency counts capped at five."""
+    orders = orders.assign(revenue=cents(orders.revenue))
     snapshot = orders.order_purchase_timestamp.max().normalize() + pd.Timedelta(days=1)
     rfm = (
         orders.groupby("customer_unique_id")
@@ -17,7 +20,7 @@ def customer_segments(orders):
         .reset_index()
     )
     rfm["recency"] = (snapshot - rfm.pop("last").dt.normalize()).dt.days
-    rfm["monetary"] = rfm.monetary.round(2)
+    rfm["monetary"] = rfm.monetary / 100
     for column, score in [("recency", "r_score"), ("monetary", "m_score")]:
         rank = rfm[column].rank(ascending=column != "recency", pct=True)
         rfm[score] = pd.cut(rank, [0, 0.2, 0.4, 0.6, 0.8, 1], labels=False) + 1
@@ -33,9 +36,10 @@ def customer_segments(orders):
     return rfm
 
 
-def build(data):
-    orders = data["orders"].drop_duplicates().copy()
-    if orders.order_id.duplicated().any():
+def build(data: Tables) -> Tables:
+    """Aggregate each child relation before constructing the order fact."""
+    orders = data["orders"].copy()
+    if orders.order_id.isna().any() or orders.order_id.duplicated().any():
         raise ValueError("Conflicting order IDs")
     for col in [
         "order_purchase_timestamp",
@@ -44,16 +48,13 @@ def build(data):
     ]:
         orders[col] = pd.to_datetime(orders[col])
     orders = orders.loc[
-        (orders.order_status == "delivered")
-        & orders.order_delivered_customer_date.notna()
+        (orders.order_status == "delivered") & orders.order_delivered_customer_date.notna()
     ].copy()
     if orders.order_purchase_timestamp.isna().any():
         raise ValueError("Missing purchase timestamp")
     orders["order_month"] = orders.order_purchase_timestamp.dt.strftime("%Y-%m")
     actual = orders.order_delivered_customer_date.dt.normalize()
-    orders["delivery_days"] = (
-        actual - orders.order_purchase_timestamp.dt.normalize()
-    ).dt.days
+    orders["delivery_days"] = (actual - orders.order_purchase_timestamp.dt.normalize()).dt.days
     delay = (actual - orders.order_estimated_delivery_date.dt.normalize()).dt.days
     orders["delay_days"] = delay
     orders["is_late"] = (delay > 0).where(delay.notna()).astype("Int64")
@@ -63,13 +64,19 @@ def build(data):
         raise ValueError("Duplicate order line")
     if items.price.isna().any():
         raise ValueError("Missing item price")
-    totals = items.groupby("order_id").agg(
-        revenue=("price", "sum"),
-        freight=("freight_value", "sum"),
-        n_items=("order_item_id", "size"),
+    totals = (
+        items.assign(price=cents(items.price), freight_value=cents(items.freight_value))
+        .groupby("order_id")
+        .agg(
+            revenue=("price", "sum"),
+            freight=("freight_value", "sum"),
+            n_items=("order_item_id", "size"),
+        )
     )
+    totals[["revenue", "freight"]] = totals[["revenue", "freight"]] / 100
     payments = (
         data["order_payments"]
+        .assign(payment_value=cents(data["order_payments"].payment_value))
         .groupby("order_id")
         .agg(
             payment_value=("payment_value", "sum"),
@@ -77,6 +84,7 @@ def build(data):
             methods=("payment_type", "nunique"),
         )
     )
+    payments["payment_value"] /= 100
     payments.loc[payments.pop("methods") > 1, "payment_type"] = "mixed"
     reviews = data["order_reviews"].groupby("order_id").review_score.mean()
     customers = data["customers"][
@@ -129,7 +137,7 @@ def build(data):
     )
     lines["category"] = lines.pop("product_category_name_english").fillna("unknown")
     rfm = customer_segments(fact)
-    amounts = [round(s.sum(), 2) for s in (fact.revenue, lines.price, rfm.monetary)]
+    amounts = [cents(s).sum() for s in (fact.revenue, lines.price, rfm.monetary)]
     if (
         len(set(amounts)) != 1
         or len(lines) != fact.n_items.sum()
@@ -139,9 +147,9 @@ def build(data):
     return {"fact_orders": fact, "fact_items": lines, "rfm": rfm}
 
 
-def publish(engine, tables):
+def publish(engine, tables: Tables, out=OUT) -> None:
     for name, frame in tables.items():
-        frame.to_csv(OUT / f"{name}.csv", index=False)
+        frame.to_csv(out / f"{name}.csv", index=False)
     save_tables(engine, tables)
 
 

@@ -1,71 +1,100 @@
-# Olist Brazil | Delivery delays and customer reviews
+# Olist E-Commerce Intelligence: Revenue, Customer Retention & Delivery Experience
 
-**Where should Olist investigate delivery delays first?** São Paulo and Rio de Janeiro accounted for 3,315 of 6,534 late orders (50.7%). Among orders with reviews, late deliveries averaged **2.27 out of 5**, compared with **4.29** for on-time deliveries.
+**How can an e-commerce business protect revenue and customer trust by understanding what sells, who returns and where fulfilment performance breaks down?**
 
-![Monthly sales peaked in November 2017. São Paulo and Rio de Janeiro had the most late orders.](docs/dashboard.svg)
+Start with Rio de Janeiro. Its **1,495 late orders** affected 12.11% of deliveries, nearly three times São Paulo's 4.49%. São Paulo had more delays in absolute terms. Together the two states accounted for 50.7% of all late orders.
 
-[Business results](docs/analysis.md) · [Data quality audit](docs/audit_results.md) · [SQL queries](sql/analysis.sql) · [Excel cross-check](excel/revenue_check.xlsx)
+![Olist delivered order sales, monthly trend, reviews and late volumes](docs/dashboard.svg)
 
-## What the numbers suggest
+[Power BI project](powerbi/) · [Excel workbook build](excel/) · [Analysis notebooks](notebooks/) · [Methods and dictionary](docs/methods.md) · [Quality controls](reports/findings/quality.md) · [Model evaluation](reports/findings/model.md)
 
-| Business question | Evidence | Next step |
+## Three decisions supported by the data
+
+| Observed result | Interpretation | Recommended next step |
 | --- | --- | --- |
-| Where could an intervention reach the most buyers? | São Paulo had 1,820 late orders and Rio de Janeiro had 1,495. Alagoas had the highest rate at 21.41%, based on 85 of 397 orders. | Review the highest-volume routes in SP and RJ. Investigate AL separately for recurring delays. |
-| How closely do ratings track delays? | 6,381 late and 89,443 on-time orders had reviews. The gap was 2.02 points. | Compare similar products, regions and purchase months before attributing the gap to lateness. |
-| Which products bring in the most sales? | Health and beauty led with R$1.23M, followed by watches and gifts at R$1.17M. | Compare these categories by delivery reliability before expanding promotions. |
-| How common were repeat purchases? | 2,801 of 93,350 customers ordered more than once (3.00%). | Compare cohorts with equal follow-up time. Recent buyers had less time to return. |
+| Health and beauty, watches and gifts, and bed, bath and table goods generated 25.89% of sales. Median order value was R$86.50 against a mean of R$137.04. | Large baskets raise the average. Category revenue alone says little about margins. | Review delivery reliability and unit volume alongside sales before prioritising a promotion. |
+| 2,801 of 93,350 buyers repeated within observed history. Of 69,404 with a full 90 days of follow-up, 1,627 returned within 90 days (2.34%). | Follow-up time changes the question. Same-day orders may include split baskets. | Test a second-purchase campaign against a holdout. Track incremental 90-day purchases separately from same-day repeats. |
+| Among reviewed orders, mean ratings fell from 4.29 on time to 3.29 at 1–3 days late and 1.70 at 8+ days late. | The association is large, but route, product mix and review participation can affect both measures. | Compare matched routes in RJ and SP, then pilot changes to fulfilment or promise setting. Track late volume, ratings and promised lead time together. |
 
-These findings describe historical purchases from September 2016 through August 2018. The earliest months are sparse. November 2016 has no qualifying orders, so December has no month-over-month comparison.
+![State delay volume and late share](reports/figures/states.svg)
 
-## Reproduce the analysis
+### Customer retention
 
-Use Python 3.11 or 3.12. SQLite is included with Python. Run commands from the repository root.
+The cohort denominator stays fixed at the original buyer count. The next-calendar-month return rate was **390 of 81,260 eligible buyers (0.48%)**. It excludes returns in the acquisition month and allows buyers to skip months and reappear. White cells lack full follow-up.
+
+![Cohort return rate after acquisition by month](reports/figures/retention.svg)
+
+The highest-spending tenth of customers generated **41.10% of observed sales**. RFM uses tied percentile ranks for recency and spending and capped order frequency. A buyer needs at least two orders for Loyal or Champions. Requiring three would remove 1,647 of the 1,804 buyers currently in those groups. [See the comparison, value distribution and rank test](reports/findings/evidence.md).
+
+### Would a late-delivery alert work?
+
+The model uses checkout information and estimates lateness conditional on eventual recorded delivery. Logistic regression had the highest validation average precision among four candidates. The fixed February–March threshold flagged 6,191 June–July orders. Only **224 were late**. The late share fell from 16.56% in validation to 2.28% in the holdout.
+
+| Holdout orders | Precision | Recall | F1 | ROC AUC | PR AUC | Average precision |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 12,252 | 3.62% | 80.29% | 0.069 | 0.727 | 0.060 | 0.061 |
+
+**Keep this as a ranking experiment.** The 5,967 false alerts make automatic outreach hard to justify. Measure the cost of interventions and validate a capacity limit on newer orders before a pilot. [Chronological splits, confusion counts, baselines and feature importance](reports/findings/model.md).
+
+## How the analysis is built
+
+```mermaid
+flowchart TD
+  A[Eight Olist CSVs] --> B[Validate keys, schema and cents]
+  B --> C[Raw tables and exclusion ledger]
+  B --> D[Aggregate items, payments and reviews]
+  D --> E[Order fact]
+  B --> F[Item fact]
+  E --> G[Buyer snapshot and cohorts]
+  C --> H[SQL and accounting checks]
+  E --> H
+  F --> H
+  G --> H
+  H --> I[SQLite, CSV and Excel]
+  H --> J[Power BI star schema]
+  H --> K[Notebooks and charts]
+  E --> L[Checkout feature allow-list]
+  L --> M[Chronological evaluation]
+```
+
+The full build reproduced the original branch's **99,441 raw orders → 96,478 delivered → 96,470 with delivery dates**. All 110,189 analytical items, the order fact, the buyer snapshot and the independent raw SQL reconstruction reconcile to **R$13,220,248.93**. The six RFM counts were unchanged. The pipeline compares every SQL cohort cell to Python. It preserves unusual records for inspection and blocks ambiguous keys.
+
+[Original analysis](docs/analysis.md) · [Audit Q9–Q36](docs/audit_results.md) · [Revenue and sellers](reports/findings/sales.md) · [Customer SQL](reports/findings/retention.md) · [Delivery SQL](reports/findings/delivery.md) · [All ten figures](reports/figures/)
+
+## Reproduce the work
+
+Use Python 3.12. SQLite is the default. Run from the repository root.
 
 ```bash
-git clone https://github.com/mullaimaruthua23/ecommerce-analytics.git
+git clone --branch portfolio-finalization https://github.com/mullaimaruthua23/ecommerce-analytics.git
 cd ecommerce-analytics
 python -m venv .venv
-```
-
-Activate the environment with `source .venv/bin/activate` on macOS or Linux, or `.venv\Scripts\Activate.ps1` in Windows PowerShell.
-
-```bash
+source .venv/bin/activate
 python -m pip install -r requirements.txt
-python -m unittest -v
+python -m unittest discover -v
 ```
 
-The tests use small in-memory examples. For the full run, download the [Brazilian E-Commerce Public Dataset by Olist](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce) and extract the CSVs directly into `data/raw/`. Check that `data/raw/olist_orders_dataset.csv` exists. The pipeline uses eight files and skips geolocation.
+On Windows PowerShell activate with `.venv\Scripts\Activate.ps1`. Tests use isolated synthetic data and need no download. Download the [Olist public archive](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce) and extract directly to `data/raw/`, or use the following shell commands.
 
 ```bash
+mkdir -p data/raw
+curl -fLsS https://www.kaggle.com/api/v1/datasets/download/olistbr/brazilian-ecommerce -o data/olist.zip
+unzip -q data/olist.zip -d data/raw
 python pipeline.py
+python -m src.olist_analytics.prediction
+python -m src.olist_analytics.analysis
+python excel/build.py
+python excel/verify.py
 ```
 
-The run replaces the project's raw and analytical tables, rebuilds indexes and writes these local outputs under `data/processed/`. The files in `docs/` are saved snapshots.
+- **Data engineering** — `load_raw.py`, `build_master.py` and `pipeline.py` use pandas and SQLAlchemy. The default run stages the SQLite database, CSVs, query results, dashboard and quality reports under `data/processed/`. Rebuilds replace generated files. For MySQL 8 use a dedicated disposable database with `DATABASE_URL` and `ALLOW_DB_REPLACE=1` in a local `.env`. The standalone loaders replace tables directly. [Read the database limitations](docs/methods.md).
+- **Analysis** — `sql/` contains 47 numbered questions. The base 36 remain in their original files. Run `python run_audit.py sql/business_analysis/sales.sql data/processed/sales.md` for a single report. The Python modules use NumPy, SciPy, Matplotlib, Seaborn and scikit-learn. Open the four [notebooks](notebooks/) in Jupyter or VS Code after the build. The fitted pipeline and threshold are saved locally as `data/processed/late_delivery.joblib`.
+- **Excel** — [Build instructions](excel/README.md) cover the 13-sheet workbook and the preserved [original PivotTable workbook](excel/revenue_check.xlsx). The generated workbook stays out of Git. The [workbook workflow](https://github.com/mullaimaruthua23/ecommerce-analytics/actions/workflows/workbook.yml) provides a downloadable artifact on successful runs.
+- **Power BI** — Open [Olist.pbip](powerbi/Olist.pbip), set the DataFolder parameter and refresh. [Report guide](powerbi/README.md) describes the four pages, 30 visuals, DAX measures and filter scope. Desktop rendering and refresh remain unverified. The charts in this README are Python outputs.
+- **Checks** — [CI](.github/workflows/ci.yml) runs Ruff and the offline tests. The full build was tested on SQLite. MySQL and native Excel recalculation were unavailable.
 
-| Output | Contents |
-| --- | --- |
-| `olist.db` | Default SQLite database with eight source tables and three analytical tables |
-| `fact_orders.csv` | 96,470 orders with delivery, sales, payment and review metrics |
-| `fact_items.csv` | 110,189 order lines with translated product categories |
-| `rfm.csv` | 93,350 customers with recency, frequency, monetary value and segment |
-| `dashboard.svg` | Standalone chart that opens in a browser |
-| `analysis.md` and `data_quality.md` | Eight business queries and 28 audit queries, previewing up to 25 rows per query |
+## Source and limits
 
-**Optional MySQL 8 setup** — Create a dedicated database named `olist` and set `MYSQL_USER` and `MYSQL_PASSWORD` in a local `.env` file for localhost. A SQLAlchemy `DATABASE_URL` overrides these settings. Use a dedicated schema because reruns replace tables. Keep credentials out of Git. The published results were generated with SQLite.
+[Olist](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce) provides the historical Brazilian marketplace dataset. Follow its usage terms. The [MIT license](LICENSE) covers the project's original code and documentation. Source CSVs and private credentials are excluded from Git.
 
-## How the pipeline protects the totals
-
-1. [Load](load_raw.py) the original CSVs. Of 99,441 orders, 96,478 were delivered. Eight lacked delivery dates, leaving 96,470 with a recorded delivery and at least one item.
-2. [Build](build_master.py) separate order and item tables. A direct left join to reviews would add 551 rows to the raw orders. Aggregating reviews, payments and items separately preserves one row per order.
-3. [Reconcile](sql/data_quality.sql) item sales across the raw data, order table, item table and customer table. All four totals equal **R$13,220,248.93**. The original Excel workbook also matched all 96,470 order IDs, sales to the cent and late flags.
-4. [Analyze](sql/analysis.sql) sales trends with LAG, rank products within each category and compare delivery outcomes. [Run the reports](run_audit.py) independently after a build with `python run_audit.py sql/analysis.sql data/processed/analysis.md`.
-
-## Metric definitions and limitations
-
-- **Sales** sum item prices in Brazilian reais. Freight is separate. Average order value is sales divided by qualifying orders. The dataset does not establish platform profit.
-- **Payments** can include multiple methods. Audit Q27 found 303 orders with differences above one cent among 98,665 raw orders with both items and payments. The check rounds differences to cents before applying the threshold.
-- **Late** means delivery after the promised calendar date. Missing estimates are excluded from the rate. Reviews are averaged within each order, then across reviewed orders. The 646 orders without a score are excluded from the ratings comparison.
-- **Customer identity** uses `customer_unique_id` across purchases. The RFM snapshot is one day after the last qualifying purchase. Recency and spending use percentile bands with equal scores for ties. Frequency counts orders, capped at five for scoring.
-- **Segments** use scores from 1 to 5. Recent buyers score 4–5 for recency. Champions are recent repeat buyers with spending scores of 4–5. Other repeat buyers with recency of at least 3 are Loyal. Recent single buyers are New / Recent. Recency scores of 1–2 are At Risk for high spenders and Inactive otherwise. The remaining group is Needs Attention. These are descriptive rules, not churn predictions.
-
-Source credit goes to [Olist](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce). See the dataset page for usage terms. The downloaded CSVs and local database stay outside version control.
+The data cover observed delivered purchases from September 2016 through August 2018. Early coverage is sparse and the final month is incomplete. Revenue excludes freight and does not establish profit. Observed spend cannot establish future lifetime value, acquisition cost or churn. This is a historical portfolio analysis with no claimed deployment or measured intervention impact.
