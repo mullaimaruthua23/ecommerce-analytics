@@ -1,4 +1,4 @@
-# Olist E-Commerce Analytics | Do Customers Come Back After a Late Delivery?
+# Ecommerce analytics
 
 A marketplace operations team has enough capacity to investigate one delivery problem this month. Should it start in **São Paulo**, where the most orders arrived late, or **Rio de Janeiro**, where a much larger share of orders arrived late?
 
